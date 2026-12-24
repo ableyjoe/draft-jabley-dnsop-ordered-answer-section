@@ -18,7 +18,7 @@ to the request's query type (QTYPE) published at the CNAME target.
 The ordering of these two different RRSets has not previously been
 clearly specified, but operational experience based on real-world
 client implementations confirms that the order is important.  This
-document updates RFC 1034 1035 to provide a clearer specification,
+document updates RFC 1034 to provide a clearer specification,
 consistent with deployed implementations. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
@@ -30,17 +30,17 @@ consistent with deployed implementations.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.9.0
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.3
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-jabley-dnsop-ordered-answer-section.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1041,7 +1041,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1056,11 +1056,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Ordering of RRSets in CNAME Responses in</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Abley &amp; Neuteboom</td>
-<td class="center">Expires 9 May 2027</td>
+<td class="center">Expires 27 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1076,12 +1076,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc1034" class="eref">1034</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-05" class="published">5 November 2026</time>
+<time datetime="2026-12-24" class="published">24 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-09">9 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-27">27 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1108,7 +1108,7 @@ to the request's query type (QTYPE) published at the CNAME target.
 The ordering of these two different RRSets has not previously been
 clearly specified, but operational experience based on real-world
 client implementations confirms that the order is important.  This
-document updates RFC 1034 1035 to provide a clearer specification,
+document updates RFC 1034 to provide a clearer specification,
 consistent with deployed implementations.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
@@ -1117,7 +1117,7 @@ consistent with deployed implementations.<a href="#section-abstract-1" class="pi
       </h2>
 <p id="section-note.1-1">This note is to be removed before publishing as an RFC.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
 <p id="section-note.1-2">
-        The latest revision of this draft can be found at <span><a href="https://ableyjoe.github.io/draft-jabley-dnsop-ordered-answer-section/draft-jabley-dnsop-ordered-answer-section.html">https://ableyjoe.github.io/draft-jabley-dnsop-ordered-answer-section/draft-jabley-dnsop-ordered-answer-section.html</a></span>.
+        The latest revision of this draft can be found at <span><a href="https://draft-jabley.github.io/draft-jabley-dnsop-ordered-answer-section/draft-jabley-dnsop-ordered-answer-section.html">https://draft-jabley.github.io/draft-jabley-dnsop-ordered-answer-section/draft-jabley-dnsop-ordered-answer-section.html</a></span>.
         Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-jabley-dnsop-ordered-answer-section/">https://datatracker.ietf.org/doc/draft-jabley-dnsop-ordered-answer-section/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
 <p id="section-note.1-3">
         Discussion of this document takes place on the
@@ -1125,7 +1125,7 @@ consistent with deployed implementations.<a href="#section-abstract-1" class="pi
         which is archived at <span><a href="https://mailarchive.ietf.org/arch/browse/dnsop/">https://mailarchive.ietf.org/arch/browse/dnsop/</a></span>.
         Subscribe at <span><a href="https://www.ietf.org/mailman/listinfo/dnsop/">https://www.ietf.org/mailman/listinfo/dnsop/</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
 <p id="section-note.1-4">Source for this draft and an issue tracker can be found at
-        <span><a href="https://github.com/ableyjoe/draft-jabley-dnsop-ordered-answer-section">https://github.com/ableyjoe/draft-jabley-dnsop-ordered-answer-section</a></span>.<a href="#section-note.1-4" class="pilcrow">¶</a></p>
+        <span><a href="https://github.com/draft-jabley/draft-jabley-dnsop-ordered-answer-section">https://github.com/draft-jabley/draft-jabley-dnsop-ordered-answer-section</a></span>.<a href="#section-note.1-4" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -1146,7 +1146,7 @@ consistent with deployed implementations.<a href="#section-abstract-1" class="pi
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 9 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 27 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1214,7 +1214,7 @@ consistent with deployed implementations.<a href="#section-abstract-1" class="pi
             <p id="section-toc.1-1.10.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-editorial-notes-remove-befo" class="internal xref">Editorial Notes (remove before publication)</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
-                <p id="section-toc.1-1.10.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-draft-jabley-dnsop-ordered-" class="internal xref">draft-jabley-dnsop-ordered-sections-00</a></p>
+                <p id="section-toc.1-1.10.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-draft-jabley-dnsop-ordered-" class="internal xref">draft-jabley-dnsop-ordered-answers-00</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
                 <p id="section-toc.1-1.10.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-draft-jabley-dnsop-ordered-a" class="internal xref">draft-jabley-dnsop-ordered-answer-section-00</a></p>
@@ -1224,6 +1224,9 @@ consistent with deployed implementations.<a href="#section-abstract-1" class="pi
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.4">
                 <p id="section-toc.1-1.10.2.4.1"><a href="#appendix-B.4" class="auto internal xref">B.4</a>.  <a href="#name-draft-jabley-dnsop-ordered-ans" class="internal xref">draft-jabley-dnsop-ordered-answer-section-02</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.5">
+                <p id="section-toc.1-1.10.2.5.1"><a href="#appendix-B.5" class="auto internal xref">B.5</a>.  <a href="#name-draft-jabley-dnsop-ordered-answ" class="internal xref">draft-jabley-dnsop-ordered-answer-section-03</a></p>
 </li>
             </ul>
 </li>
@@ -1281,9 +1284,9 @@ record with a matching class.  If so, the name server includes the CNAME
 record in the response and restarts the query at the domain name
 specified in the data field of the CNAME record.  The one exception to
 this rule is that queries which match the CNAME type are not restarted.<a href="#section-3-2.1.1" class="pilcrow">¶</a></p>
-<p id="section-3-2.1.2">For example, suppose a name server was processing a query with for USC-
-ISIC.ARPA, asking for type A information, and had the following resource
-records:<a href="#section-3-2.1.2" class="pilcrow">¶</a></p>
+<p id="section-3-2.1.2">For example, suppose a name server was processing a query with for
+USC-ISIC.ARPA, asking for type A information, and had the following
+resource records:<a href="#section-3-2.1.2" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-3-2.1.3">
 <pre>
 USC-ISIC.ARPA   IN      CNAME   C.ISI.EDU
@@ -1297,7 +1300,8 @@ while a type CNAME or * query should return just the CNAME.<a href="#section-3-2
       </ul>
 <p id="section-3-3">The required processing of requests that require CNAME processing
 is further described in section 4.3.2, in particular in the step
-labelled 3 (a) of the recursive algorithm, as follows:<a href="#section-3-3" class="pilcrow">¶</a></p>
+labelled 3 (a) of the name server algorithm, which deals with answers
+from local zones, as follows:<a href="#section-3-3" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-3-4.1">
           <div class="alignLeft art-text artwork" id="section-3-4.1.1">
@@ -1316,48 +1320,66 @@ labelled 3 (a) of the recursive algorithm, as follows:<a href="#section-3-3" cla
 </div>
 </li>
       </ul>
-<p id="section-3-5">Some implementations behave as though the direction "copy all RRs
+<p id="section-3-5">Where recursive service is requested and available, the answer is
+instead constructed in step 5 of the same algorithm:<a href="#section-3-5" class="pilcrow">¶</a></p>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-3-6.1">
+          <div class="alignLeft art-text artwork" id="section-3-6.1.1">
+<pre>
+5. Using the local resolver or a copy of its algorithm (see
+   resolver section of this memo) to answer the query.  Store
+   the results, including any intermediate CNAMEs, in the answer
+   section of the response.
+</pre><a href="#section-3-6.1.1" class="pilcrow">¶</a>
+</div>
+</li>
+      </ul>
+<p id="section-3-7">Some implementations behave as though the direction "copy all RRs
 which match QTYPE into the answer section" implies a required or
 expected ordering, in the sense that resource records added first
 should be at the beginning of the section and subsequent RRs should
 be appended (see <a href="#impact" class="auto internal xref">Section 4</a> for an example). However, the various
 sections of a DNS message are not defined in the specification as
 being ordered lists. For example, the "answer section of the response"
-is described in section 3.7 as follows:<a href="#section-3-5" class="pilcrow">¶</a></p>
-<ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-3-6.1">
-          <p id="section-3-6.1.1">DNS queries and responses are carried in a standard message format.  The
-message format has a header containing a number of fixed fields which
-are always present, and four sections which carry query parameters and
-RRs.<a href="#section-3-6.1.1" class="pilcrow">¶</a></p>
-<p id="section-3-6.1.2">[...]<a href="#section-3-6.1.2" class="pilcrow">¶</a></p>
-<p id="section-3-6.1.3">Answer          Carries RRs which directly answer the query.<a href="#section-3-6.1.3" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<p id="section-3-7">The confusion on CNAME ordering stems from section 4.3.1, which describes
-recursive responses as follows:<a href="#section-3-7" class="pilcrow">¶</a></p>
+is described in section 3.7 as follows:<a href="#section-3-7" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-3-8.1">
-          <p id="section-3-8.1.1">If recursive service is requested and available, the recursive
-response to a query will be one of the following:<a href="#section-3-8.1.1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-3-8.1.2">
+          <p id="section-3-8.1.1">DNS queries and responses are carried in a standard message format.  The
+message format has a header containing a number of fixed fields which
+are always present, and four sections which carry query parameters and
+RRs.<a href="#section-3-8.1.1" class="pilcrow">¶</a></p>
+<p id="section-3-8.1.2">[...]<a href="#section-3-8.1.2" class="pilcrow">¶</a></p>
+<p id="section-3-8.1.3">Answer          Carries RRs which directly answer the query.<a href="#section-3-8.1.3" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-3-9">An example in section 6.2.1 observes that "[t]he difference in
+ordering of the RRs in the answer section is not significant", but
+the RRs in that example all belong to a single RRSet. It does not
+address the relative ordering of different RRSets.<a href="#section-3-9" class="pilcrow">¶</a></p>
+<p id="section-3-10">The confusion on CNAME ordering stems from section 4.3.1, which describes
+recursive responses as follows:<a href="#section-3-10" class="pilcrow">¶</a></p>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-3-11.1">
+          <p id="section-3-11.1.1">If recursive service is requested and available, the recursive
+response to a query will be one of the following:<a href="#section-3-11.1.1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-3-11.1.2">
 <pre>
 - The answer to the query, possibly preface by one or more
 CNAME RRs that specify aliases encountered on the way to an
 answer.
-</pre><a href="#section-3-8.1.2" class="pilcrow">¶</a>
+</pre><a href="#section-3-11.1.2" class="pilcrow">¶</a>
 </div>
 </li>
       </ul>
-<p id="section-3-9">While the word "preface" suggests that CNAME RRs should precede
+<p id="section-3-12">While the word "preface" suggests that CNAME RRs should precede
 other records, this language is descriptive rather than normative,
 lacking the explicit requirement keywords that would later be defined
 in <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span>.  This ambiguity has led to varying interpretations
 among implementers and contributed to interoperability issues as
-described in <a href="#impact" class="auto internal xref">Section 4</a>.<a href="#section-3-9" class="pilcrow">¶</a></p>
-<p id="section-3-10">This document aims to resolve this ambiguity with a clear specification
+described in <a href="#impact" class="auto internal xref">Section 4</a>.<a href="#section-3-12" class="pilcrow">¶</a></p>
+<p id="section-3-13">This document aims to resolve this ambiguity with a clear specification
 for the ordering of RRSets in the answer section of a DNS message
-for CNAME responses (see <a href="#updates" class="auto internal xref">Section 5</a>).<a href="#section-3-10" class="pilcrow">¶</a></p>
+for CNAME responses (see <a href="#updates" class="auto internal xref">Section 5</a>).<a href="#section-3-13" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="impact">
@@ -1365,7 +1387,7 @@ for CNAME responses (see <a href="#updates" class="auto internal xref">Section 5
       <h2 id="name-consequences-of-ambiguity">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-consequences-of-ambiguity" class="section-name selfRef">Consequences of Ambiguity</a>
       </h2>
-<p id="section-4-1">A recursive server performing CNAME preocessing without interpreting
+<p id="section-4-1">A recursive server performing CNAME processing without interpreting
 the direction in <span>[<a href="#RFC1034" class="cite xref">RFC1034</a>]</span> that "copy" means "append" might
 reasonably generate response messages with arbitrary ordering of
 RRSets within the answer section.<a href="#section-4-1" class="pilcrow">¶</a></p>
@@ -1395,13 +1417,17 @@ is deployed in unmanaged devices that might never be updated.<a href="#section-4
         <span class="bcp14">MUST</span> interpret any direction to "copy RRs into the answer section"
 when processing CNAMEs to mean that the RRs concerned should be
 appended to any existing records that have already been accumulated
-in an earlier step of the algorithm. The ordering of individual RRs
-within an RRSet is not significant.<a href="#section-5-1" class="pilcrow">¶</a></p>
-<p id="section-5-2">In the case where one or more CNAME RRs are processed in order to
-construct a DNS response, the answer section <span class="bcp14">MUST</span> include a CNAME
-RRSet whose owner name matches the QNAME in the query first, and
-subsequent RRSets whose owner name matches the preceding CNAME
-RDATA, in order.<a href="#section-5-2" class="pilcrow">¶</a></p>
+in an earlier step of the algorithm. The direction in step 5 of that
+algorithm to store "the results, including any intermediate CNAMEs,
+in the answer section" <span class="bcp14">MUST</span> be interpreted in the same way. The
+ordering of individual RRs within an RRSet is not significant.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-2">When a response is constructed by following one or more CNAME RRs,
+the CNAME RRSets in the answer section <span class="bcp14">MUST</span> appear in the order in
+which they were followed, starting with the one whose owner name
+matches the QNAME. Any RRSet found at the end of the chain <span class="bcp14">MUST</span>
+appear after all of them. This document places no requirement on the
+position of other RRSets in the answer section, such as DNAME
+<span>[<a href="#RFC6672" class="cite xref">RFC6672</a>]</span> or RRSIG <span>[<a href="#RFC4034" class="cite xref">RFC4034</a>]</span>.<a href="#section-5-2" class="pilcrow">¶</a></p>
 <p id="section-5-3">For example, consider a query for www.example.com with QTYPE A where
 the following CNAME chain exists:<a href="#section-5-3" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
@@ -1452,8 +1478,12 @@ when generating responses.<a href="#section-5-10" class="pilcrow">¶</a></p>
       </h2>
 <p id="section-6-1">The ambiguity described in <a href="#ambiguity" class="auto internal xref">Section 3</a> is known to have led to
 widespread instability in at least one case, as described in
-<a href="#impact" class="auto internal xref">Section 4</a>. The clarification provided by this document does not
-present additional security concerns for the DNS.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<a href="#impact" class="auto internal xref">Section 4</a>.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">A client that fails badly when it receives RRSets in an order it does
+not expect, for example by crashing, is exposed to denial of service
+by any party able to supply it with such a response. The clarification
+provided by this document makes such responses less likely to occur by
+accident, but does not protect a client from one sent deliberately.<a href="#section-6-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
@@ -1502,11 +1532,19 @@ present additional security concerns for the DNS.<a href="#section-6-1" class="p
 <dl class="references">
 <dt id="Cisco2026">[Cisco2026]</dt>
         <dd>
-<span class="refAuthor">Cisco</span>, <span class="refTitle">"Cisco Business Switches Reboot with Fatal Error from DNSC Process"</span>, <time datetime="2026-01-08" class="refDate">8 January 2026</time>, <span>&lt;<a href="https://www.cisco.com/c/en/us/support/docs/smb/switches/Catalyst-switches/kmgmt3846-cbs-reboot-with-fatal-error-from-dnsc-process.html">https://www.cisco.com/c/en/us/support/docs/smb/switches/Catalyst-switches/kmgmt3846-cbs-reboot-with-fatal-error-from-dnsc-process.html</a>&gt;</span>. </dd>
+<span class="refAuthor">Cisco</span>, <span class="refTitle">"Cisco Business Switches Reboot with Fatal Error from DNSC Process"</span>, <span class="seriesInfo">Cisco Document ID 1767916364268164</span>, <time datetime="2026-01-08" class="refDate">8 January 2026</time>, <span>&lt;<a href="https://www.cisco.com/c/en/us/support/docs/smb/switches/Catalyst-switches/kmgmt3846-cbs-reboot-with-fatal-error-from-dnsc-process.html">https://www.cisco.com/c/en/us/support/docs/smb/switches/Catalyst-switches/kmgmt3846-cbs-reboot-with-fatal-error-from-dnsc-process.html</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="Neuteboom2026">[Neuteboom2026]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Neuteboom, S.</span>, <span class="refTitle">"What came first: the CNAME or the A record?"</span>, <time datetime="2026-01-14" class="refDate">14 January 2026</time>, <span>&lt;<a href="https://blog.cloudflare.com/cname-a-record-order-dns-standards/">https://blog.cloudflare.com/cname-a-record-order-dns-standards/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4034">[RFC4034]</dt>
+        <dd>
+<span class="refAuthor">Arends, R.</span>, <span class="refAuthor">Austein, R.</span>, <span class="refAuthor">Larson, M.</span>, <span class="refAuthor">Massey, D.</span>, and <span class="refAuthor">S. Rose</span>, <span class="refTitle">"Resource Records for the DNS Security Extensions"</span>, <span class="seriesInfo">RFC 4034</span>, <span class="seriesInfo">DOI 10.17487/RFC4034</span>, <time datetime="2005-03" class="refDate">March 2005</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4034">https://www.rfc-editor.org/rfc/rfc4034</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6672">[RFC6672]</dt>
+      <dd>
+<span class="refAuthor">Rose, S.</span> and <span class="refAuthor">W. Wijngaards</span>, <span class="refTitle">"DNAME Redirection in the DNS"</span>, <span class="seriesInfo">RFC 6672</span>, <span class="seriesInfo">DOI 10.17487/RFC6672</span>, <time datetime="2012-06" class="refDate">June 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6672">https://www.rfc-editor.org/rfc/rfc6672</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1521,8 +1559,8 @@ present additional security concerns for the DNS.<a href="#section-6-1" class="p
 <p id="appendix-A-1">Cloudflare operates a well-known public DNS resolver known as
 1.1.1.1, after one of the IPv4 addresses associated with the service.
 On 8 January a software change in the 1.1.1.1 service had the
-unintential side-effect of changing the order in which RRSets were
-encoded in the answer section of DNS responses, in the case where
+unintentional side-effect of changing the order in which RRSets were
+included in the answer section of DNS responses, in the case where
 constructing the responses involved CNAME processing. The previous
 ordering was as described in <a href="#updates" class="auto internal xref">Section 5</a>. The change in behaviour
 was not detected by a corresponding failure in a regression test,
@@ -1531,12 +1569,11 @@ significant.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <p id="appendix-A-2">Following the software release, Cloudflare became aware of significant
 numbers of deployed DNS client implementations that were suffering
 from failure. In particular, the <code>getanswer_r()</code> function invoked
-by the <code>getaddrinfo()</code> function in glibc was found to fail to
-function, and some deployed ethernet switches were observed to
-reboot when trying to resolve the names of configured NTP servers
-<span>[<a href="#Cisco2026" class="cite xref">Cisco2026</a>]</span>.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+by the <code>getaddrinfo()</code> function in glibc was found to rely on the
+previous order, and some deployed ethernet switches were observed to
+reboot when they received the reordered responses <span>[<a href="#Cisco2026" class="cite xref">Cisco2026</a>]</span>.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
 <p id="appendix-A-3">The impact associated with this event was particularly widespread
-because of the widespread use of the 1.1.1.1 resolver. However, the
+because the 1.1.1.1 resolver has so many users. However, the
 two examples of client implementations are also widely deployed in
 systems that may well be upgraded only infrequently (or never
 upgraded at all).<a href="#appendix-A-3" class="pilcrow">¶</a></p>
@@ -1548,10 +1585,10 @@ upgraded at all).<a href="#appendix-A-3" class="pilcrow">¶</a></p>
       <h2 id="name-editorial-notes-remove-befo">
 <a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-editorial-notes-remove-befo" class="section-name selfRef">Editorial Notes (remove before publication)</a>
       </h2>
-<div id="draft-jabley-dnsop-ordered-sections-00">
+<div id="draft-jabley-dnsop-ordered-answers-00">
 <section id="appendix-B.1">
         <h3 id="name-draft-jabley-dnsop-ordered-">
-<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-draft-jabley-dnsop-ordered-" class="section-name selfRef">draft-jabley-dnsop-ordered-sections-00</a>
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-draft-jabley-dnsop-ordered-" class="section-name selfRef">draft-jabley-dnsop-ordered-answers-00</a>
         </h3>
 <p id="appendix-B.1-1">Initial draft circulated for comment in 2015; subsequently expired.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
 </section>
@@ -1585,6 +1622,23 @@ of this document provided more general ordering prescription that
 was considered by the working group to be unnecessary.<a href="#appendix-B.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
+<div id="draft-jabley-dnsop-ordered-answer-section-03">
+<section id="appendix-B.5">
+        <h3 id="name-draft-jabley-dnsop-ordered-answ">
+<a href="#appendix-B.5" class="section-number selfRef">B.5. </a><a href="#name-draft-jabley-dnsop-ordered-answ" class="section-name selfRef">draft-jabley-dnsop-ordered-answer-section-03</a>
+        </h3>
+<p id="appendix-B.5-1">Reworded the ordering requirement so that it no longer conflicts with
+DNAME processing, and stated that the placement of DNAME and RRSIG
+RRSets is not specified here.<a href="#appendix-B.5-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.5-2">Made it clear that the update applies to step 5 of the algorithm in
+RFC 1034, which is the one used for recursive responses, and noted
+that the example in section 6.2.1 of RFC 1034 concerns a single RRSet.<a href="#appendix-B.5-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.5-3">Expanded the Security Considerations to mention clients that fail
+badly when they receive an unexpected order.<a href="#appendix-B.5-3" class="pilcrow">¶</a></p>
+<p id="appendix-B.5-4">Made editorial corrections, some of them suggested by Peter Thomassen,
+and updated the acknowledgments.<a href="#appendix-B.5-4" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="acknowledgments">
@@ -1598,7 +1652,7 @@ described in <a href="#cloudflare" class="auto internal xref">Appendix A</a>. Th
 from Petr Špaček, Robert Edmonds, Paul Wouters, Peter Thomassen,
 Florian Weimer, Dave Lawrence, Mark Andrews (again), Libor Peltan,
 Warren Kumari, Philip Homburg, Ondřej Surý, John Levine, Manu
-Bretelle, Kevin Fleming and Xiang Li.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+Bretelle, Kevin Fleming, Xiang Li, Ángel and Tatuya Jinmei.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
