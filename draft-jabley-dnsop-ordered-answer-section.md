@@ -21,8 +21,8 @@ venue:
   type: "Working Group"
   mail: "dnsop@ietf.org"
   arch: "https://mailarchive.ietf.org/arch/browse/dnsop/"
-  github: "ableyjoe/draft-jabley-dnsop-ordered-answer-section"
-  latest: "https://ableyjoe.github.io/draft-jabley-dnsop-ordered-answer-section/draft-jabley-dnsop-ordered-answer-section.html"
+  github: "draft-jabley/draft-jabley-dnsop-ordered-answer-section"
+  latest: "https://draft-jabley.github.io/draft-jabley-dnsop-ordered-answer-section/draft-jabley-dnsop-ordered-answer-section.html"
 
 author:
  -
@@ -53,7 +53,7 @@ informative:
      - org: Cisco
    date: 2026-01-08
    target: https://www.cisco.com/c/en/us/support/docs/smb/switches/Catalyst-switches/kmgmt3846-cbs-reboot-with-fatal-error-from-dnsc-process.html
-   seriesInfo:
+   seriesinfo:
      "Cisco Document ID": "1767916364268164"
 
 --- abstract
@@ -68,7 +68,7 @@ to the request's query type (QTYPE) published at the CNAME target.
 The ordering of these two different RRSets has not previously been
 clearly specified, but operational experience based on real-world
 client implementations confirms that the order is important.  This
-document updates RFC 1034 1035 to provide a clearer specification,
+document updates RFC 1034 to provide a clearer specification,
 consistent with deployed implementations.
 
 
@@ -107,9 +107,9 @@ resource record is further described in section 3.6 as follows:
 > specified in the data field of the CNAME record.  The one exception to
 > this rule is that queries which match the CNAME type are not restarted.
 >
-> For example, suppose a name server was processing a query with for USC-
-> ISIC.ARPA, asking for type A information, and had the following resource
-> records:
+> For example, suppose a name server was processing a query with for
+> USC-ISIC.ARPA, asking for type A information, and had the following
+> resource records:
 >
 >     USC-ISIC.ARPA   IN      CNAME   C.ISI.EDU
 >
@@ -120,7 +120,8 @@ resource record is further described in section 3.6 as follows:
 
 The required processing of requests that require CNAME processing
 is further described in section 4.3.2, in particular in the step
-labelled 3 (a) of the recursive algorithm, as follows:
+labelled 3 (a) of the name server algorithm, which deals with answers
+from local zones, as follows:
 
 >          a. If the whole of QNAME is matched, we have found the
 >             node.
@@ -132,6 +133,14 @@ labelled 3 (a) of the recursive algorithm, as follows:
 >
 >             Otherwise, copy all RRs which match QTYPE into the
 >             answer section and go to step 6.
+
+Where recursive service is requested and available, the answer is
+instead constructed in step 5 of the same algorithm:
+
+>     5. Using the local resolver or a copy of its algorithm (see
+>        resolver section of this memo) to answer the query.  Store
+>        the results, including any intermediate CNAMEs, in the answer
+>        section of the response.
 
 Some implementations behave as though the direction "copy all RRs
 which match QTYPE into the answer section" implies a required or
@@ -150,6 +159,11 @@ is described in section 3.7 as follows:
 > [...]
 >
 > Answer          Carries RRs which directly answer the query.
+
+An example in section 6.2.1 observes that "\[t\]he difference in
+ordering of the RRs in the answer section is not significant", but
+the RRs in that example all belong to a single RRSet. It does not
+address the relative ordering of different RRSets.
 
 The confusion on CNAME ordering stems from section 4.3.1, which describes
 recursive responses as follows:
@@ -174,7 +188,7 @@ for CNAME responses (see {{updates}}).
 
 # Consequences of Ambiguity {#impact}
 
-A recursive server performing CNAME preocessing without interpreting
+A recursive server performing CNAME processing without interpreting
 the direction in {{!RFC1034}} that "copy" means "append" might
 reasonably generate response messages with arbitrary ordering of
 RRSets within the answer section.
@@ -202,14 +216,18 @@ A DNS implementation following the algorithm described in {{!RFC1034}}
 MUST interpret any direction to "copy RRs into the answer section"
 when processing CNAMEs to mean that the RRs concerned should be
 appended to any existing records that have already been accumulated
-in an earlier step of the algorithm. The ordering of individual RRs
-within an RRSet is not significant.
+in an earlier step of the algorithm. The direction in step 5 of that
+algorithm to store "the results, including any intermediate CNAMEs,
+in the answer section" MUST be interpreted in the same way. The
+ordering of individual RRs within an RRSet is not significant.
 
-In the case where one or more CNAME RRs are processed in order to
-construct a DNS response, the answer section MUST include a CNAME
-RRSet whose owner name matches the QNAME in the query first, and
-subsequent RRSets whose owner name matches the preceding CNAME
-RDATA, in order.
+When a response is constructed by following one or more CNAME RRs,
+the CNAME RRSets in the answer section MUST appear in the order in
+which they were followed, starting with the one whose owner name
+matches the QNAME. Any RRSet found at the end of the chain MUST
+appear after all of them. This document places no requirement on the
+position of other RRSets in the answer section, such as DNAME
+{{?RFC6672}} or RRSIG {{?RFC4034}}.
 
 For example, consider a query for www.example.com with QTYPE A where
 the following CNAME chain exists:
@@ -241,8 +259,13 @@ when generating responses.
 
 The ambiguity described in {{ambiguity}} is known to have led to
 widespread instability in at least one case, as described in
-{{impact}}. The clarification provided by this document does not
-present additional security concerns for the DNS.
+{{impact}}.
+
+A client that fails badly when it receives RRSets in an order it does
+not expect, for example by crashing, is exposed to denial of service
+by any party able to supply it with such a response. The clarification
+provided by this document makes such responses less likely to occur by
+accident, but does not protect a client from one sent deliberately.
 
 
 # IANA Considerations
@@ -257,8 +280,8 @@ This document has no IANA actions.
 Cloudflare operates a well-known public DNS resolver known as
 1.1.1.1, after one of the IPv4 addresses associated with the service.
 On 8 January a software change in the 1.1.1.1 service had the
-unintential side-effect of changing the order in which RRSets were
-encoded in the answer section of DNS responses, in the case where
+unintentional side-effect of changing the order in which RRSets were
+included in the answer section of DNS responses, in the case where
 constructing the responses involved CNAME processing. The previous
 ordering was as described in {{updates}}. The change in behaviour
 was not detected by a corresponding failure in a regression test,
@@ -268,13 +291,12 @@ significant.
 Following the software release, Cloudflare became aware of significant
 numbers of deployed DNS client implementations that were suffering
 from failure. In particular, the `getanswer_r()` function invoked
-by the `getaddrinfo()` function in glibc was found to fail to
-function, and some deployed ethernet switches were observed to
-reboot when trying to resolve the names of configured NTP servers
-{{Cisco2026}}.
+by the `getaddrinfo()` function in glibc was found to rely on the
+previous order, and some deployed ethernet switches were observed to
+reboot when they received the reordered responses {{Cisco2026}}.
 
 The impact associated with this event was particularly widespread
-because of the widespread use of the 1.1.1.1 resolver. However, the
+because the 1.1.1.1 resolver has so many users. However, the
 two examples of client implementations are also widely deployed in
 systems that may well be upgraded only infrequently (or never
 upgraded at all).
@@ -284,7 +306,7 @@ See {{Neuteboom2026}} for additional information.
 
 # Editorial Notes (remove before publication)
 
-## draft-jabley-dnsop-ordered-sections-00
+## draft-jabley-dnsop-ordered-answers-00
 
 Initial draft circulated for comment in 2015; subsequently expired.
 
@@ -306,6 +328,23 @@ of answer sections that involve CNAME processing; earlier revisions
 of this document provided more general ordering prescription that
 was considered by the working group to be unnecessary.
 
+## draft-jabley-dnsop-ordered-answer-section-03
+
+Reworded the ordering requirement so that it no longer conflicts with
+DNAME processing, and stated that the placement of DNAME and RRSIG
+RRSets is not specified here.
+
+Made it clear that the update applies to step 5 of the algorithm in
+RFC 1034, which is the one used for recursive responses, and noted
+that the example in section 6.2.1 of RFC 1034 concerns a single RRSet.
+
+Expanded the Security Considerations to mention clients that fail
+badly when they receive an unexpected order.
+
+Made editorial corrections, some of them suggested by Peter Thomassen,
+updated the acknowledgments and added a statement about the use of AI
+tools.
+
 
 # Acknowledgments
 {:numbered="false"}
@@ -316,5 +355,10 @@ described in {{cloudflare}}. This revision benefited from advice
 from Petr Špaček, Robert Edmonds, Paul Wouters, Peter Thomassen,
 Florian Weimer, Dave Lawrence, Mark Andrews (again), Libor Peltan,
 Warren Kumari, Philip Homburg, Ondřej Surý, John Levine, Manu
-Bretelle, Kevin Fleming and Xiang Li.
+Bretelle, Kevin Fleming, Xiang Li, Ángel and Tatuya Jinmei.
 
+This document was prepared with the help of an AI tool. Claude Code
+(Claude Opus 5.6, Anthropic) was used to review the document, to check
+statements about other documents, and to draft some of the changes made
+in response to that review. The authors reviewed the final text and
+are responsible for its content.
