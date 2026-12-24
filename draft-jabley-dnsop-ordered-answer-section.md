@@ -342,7 +342,8 @@ Expanded the Security Considerations to mention clients that fail
 badly when they receive an unexpected order.
 
 Made editorial corrections, some of them suggested by Peter Thomassen,
-and updated the acknowledgments.
+updated the acknowledgments and added a statement about the use of AI
+tools.
 
 
 # Acknowledgments
@@ -356,3 +357,8 @@ Florian Weimer, Dave Lawrence, Mark Andrews (again), Libor Peltan,
 Warren Kumari, Philip Homburg, Ondřej Surý, John Levine, Manu
 Bretelle, Kevin Fleming, Xiang Li, Ángel and Tatuya Jinmei.
 
+This document was prepared with the help of an AI tool. Claude Code
+(Claude Opus 5.6, Anthropic) was used to review the document, to check
+statements about other documents, and to draft some of the changes made
+in response to that review. The authors reviewed the final text and
+are responsible for its content.
